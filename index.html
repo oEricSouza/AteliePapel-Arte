@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Papel & Arte | Papelaria Personalizada</title>
+    <!-- Fontes do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Link para o CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Atelier <span>Papel & Arte</span></a>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#orcamento">Personalizar</a></li>
+                </ul>
+            </nav>
+            <button id="cart-btn" class="cart-btn" aria-label="Abrir carrinho">
+                🛒 Carrinho (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Banner Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="container hero-content">
+            <h1>Transforme suas ideias em papel com afeto e exclusividade.</h1>
+            <p>Planners, cadernos artesanais, convites e kits corporativos feitos sob medida para a sua história.</p>
+            <a href="#catalogo" class="btn-primary">Explorar Produtos</a>
+        </div>
+    </section>
+
+    <!-- Catálogo de Produtos -->
+    <section id="catalogo" class="catalog container">
+        <h2 class="section-title">Nossos Queridinhos</h2>
+        
+        <!-- Filtros de Categoria -->
+        <div class="filters">
+            <button class="filter-btn active" data-category="todos">Todos</button>
+            <button class="filter-btn" data-category="planners">Planners & Cadernos</button>
+            <button class="filter-btn" data-category="eventos">Festas & Convites</button>
+            <button class="filter-btn" data-category="corporativo">Corporativo</button>
+        </div>
+
+        <!-- Grid onde os produtos serão inseridos via JavaScript -->
+        <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- Formulário de Orçamento Personalizado -->
+    <section id="orcamento" class="custom-order">
+        <div class="container order-wrapper">
+            <div class="order-info">
+                <h2>Encomenda Sob Medida</h2>
+                <p>Não encontrou exatamente o que queria? Criamos projetos exclusivos para casamentos, aniversários, empresas ou uso pessoal.</p>
+                <ul>
+                    <li>✨ Escolha de papéis especiais (Offset, Couchê, Kraft, Vergê)</li>
+                    <li>✨ Acabamentos em Hot Stamping (Dourado, Rosé, Prata)</li>
+                    <li>✨ Arte 100% exclusiva aprovada antes da produção</li>
+                </ul>
+            </div>
+
+            <form id="custom-form" class="order-form">
+                <h3>Solicite um Orçamento</h3>
+                <div class="form-group">
+                    <label for="nome">Seu Nome</label>
+                    <input type="text" id="nome" required placeholder="Ex: Maria Silva">
+                </div>
+                <div class="form-group">
+                    <label for="tipo">Tipo de Produto</label>
+                    <select id="tipo" required>
+                        <option value="">Selecione...</option>
+                        <option value="Planner / Agenda">Planner ou Agenda Personalizada</option>
+                        <option value="Kit Festa / Convites">Kit Festa / Convites</option>
+                        <option value="Kit Corporativo">Kit Corporativo / Brindes</option>
+                        <option value="Outro">Outro Projeto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="detalhes">Detalhes da Personalização (Tema, cores, quantidade)</label>
+                    <textarea id="detalhes" rows="4" required placeholder="Conte-nos sua ideia..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Enviar Solicitação</button>
+                <p id="form-feedback" class="feedback-msg"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Atelier Papel & Arte. Feito à mão com carinho.</p>
+        </div>
+    </footer>
+
+    <!-- Modal do Carrinho de Compras -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seu Carrinho</h3>
+                <button id="close-cart" class="close-btn">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <!-- Itens do carrinho renderizados via JS -->
+            </div>
+            <div class="modal-footer">
+                <p class="total-price">Total: <strong id="cart-total">R$ 0,00</strong></p>
+                <button id="checkout-btn" class="btn-primary">Finalizar Pedido no WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link para o JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>
